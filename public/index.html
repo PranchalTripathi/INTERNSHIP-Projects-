@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">👥</div>
+            <h1>User Management System</h1>
+            <p>Add, view, update, and delete user profiles with style</p>
+        </header>
+
+        <main>
+            <!-- User Form -->
+            <section class="form-section">
+                <h2 id="form-title">Add New User</h2>
+                <form id="user-form">
+                    <input type="hidden" id="user-id">
+                    <div class="form-group">
+                        <label for="name">👤 Name:</label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">📧 Email:</label>
+                        <input type="email" id="email" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">🎂 Age:</label>
+                        <input type="number" id="age" placeholder="Enter age (optional)" min="1" max="120">
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" id="submit-btn">Add User</button>
+                        <button type="button" id="cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Users List -->
+            <section class="users-section">
+                <h2>Users List</h2>
+                <div id="loading" class="loading">Loading users...</div>
+                <div id="error-message" class="error" style="display: none;"></div>
+                <div id="users-container">
+                    <table id="users-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                        </tbody>
+                    </table>
+                    <div id="no-users" class="no-data" style="display: none;">
+                        No users found. Add your first user above!
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
